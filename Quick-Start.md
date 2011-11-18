@@ -61,4 +61,4 @@ This will result in:
 </squares>
 ```
 
-See the Usage page for detailed instructions.
+See the [Usage][Usage] page for detailed instructions.
