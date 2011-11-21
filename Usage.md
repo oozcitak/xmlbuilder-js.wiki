@@ -27,19 +27,45 @@ var ele = root.ele('child',
                     'attribute2': 'value2'});
 ```
 
-Element attributes and text are optional and can be specified when needed with the `att` and `txt` methods.
+Element attributes and text are optional and can be specified later with the `att` and `txt` methods.
 
-`ele` will return the newly created child node.
+There are also the `insertBefore` and `insertAfter` methods creating child nodes. They accept the same arguments as the `element` method.
+
+```js
+var ele = root.ele('third')
+              .insertBefore('first') // Insert the first node before third
+              .insertAfter('second')); // Insert the second node after first
+```
+
+`element`, `insertBefore` and `insertAfter` will return the newly created child node.
+
+### Deleting Nodes
+
+Child nodes are deleted with the `remove` method.
+
+```js
+var ele = root.ele('delete me')
+              .remove()
+              .ele('child'));
+```
+
+`remove` will return its parent node.
 
 ### Attributes
 
 Node attributes are created with the `attribute` method (can also be abbreviated to `att` or `a`).
 
 ```js
-ele.att('attribute': 'value');
+ele.att('attribute', 'value');
 ```
 
-`att` will return its parent node.
+Attributes can be deleted with the `removeAttribute` method.
+
+```js
+ele.removeAttribue('attribute');
+```
+
+`att` and `removeAttribute` will return the parent node.
 
 ### Text Nodes
 
@@ -87,10 +113,20 @@ Each call to `ele` will return the newly created child node. The `up` method pro
 
 ```js
 root.ele('child')
-    .att('attribute', 'value')
-    .txt('element text')
-.up() // we are back at the root element
-.txt('root element text');
+      .att('attribute', 'value')
+      .txt('element text')
+  .up() // we are back at the root element
+  .txt('root element text');
+```
+
+There are also the `prev` and `next` methods which return the node before and after the current node.
+
+```js
+root.ele('first')
+    .up()
+    .ele('second')
+    .prev() // returns first
+    .next()); // returns second
 ```
 
 ### Converting to String
