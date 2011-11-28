@@ -6,6 +6,8 @@ An `XMLBuilder` instance is created by calling the `create` method of the export
 var doc = require('xmlbuilder').create();
 ```
 
+The `create` method will return the new document object.
+
 The root element of the XML document is created with the `begin` method. XML declaration and document type can also be specified:
 
 ```js
@@ -119,20 +121,27 @@ root.ele('child')
   .txt('root element text');
 ```
 
-There are also the `prev` and `next` methods which return the node before and after the current node.
+There are also the `prev` and `next` methods which return the node before and after the current node. The `root` method can be used to get to the document's root node from anywhere in the document.
 
 ```js
 root.ele('first')
     .up()
     .ele('second')
     .prev() // returns first
-    .next()); // returns second
+    .next() // returns second
+    .root()); // returns root
+```
+
+The `doc` method will return the XML document itself (actually it will return a ghost node at the very top of the document tree).
+
+```js
+root.doc().toString(); // Convert the entire document to string
 ```
 
 ### Converting to String
 
-Once the XML document is created, it can be converted to a string by calling the `toString` method of the **root** element.
+Once the XML document is created, it can be converted to a string by calling the `toString` method of the document. The document object is returned by the `create` method, or you can call `doc` from anywhere in the document to get the document object.
 
 ```js
-root.toString({ 'pretty': true, 'indent': '  ', 'newline': '\n' });
+root.doc().toString({ 'pretty': true, 'indent': '  ', 'newline': '\n' });
 ```
