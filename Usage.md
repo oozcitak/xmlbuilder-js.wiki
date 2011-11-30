@@ -31,7 +31,7 @@ var ele = root.ele('child',
 
 Element attributes and text are optional and can be specified later with the `att` and `txt` methods.
 
-There are also the `insertBefore` and `insertAfter` methods creating child nodes. They accept the same arguments as the `element` method.
+There are also the `insertBefore` and `insertAfter` methods for creating child nodes. They accept the same arguments as the `element` method.
 
 ```js
 var ele = root.ele('third')
@@ -55,7 +55,7 @@ var ele = root.ele('delete me')
 
 ### Attributes
 
-Node attributes are created with the `attribute` method (can also be abbreviated to `att` or `a`).
+Node attributes are created with the `attribute` method (can also be abbreviated to `att` or `a`). `attribute` will create a new attribute or overwrite the attribute value if it already exists.
 
 ```js
 ele.att('attribute', 'value');
@@ -115,8 +115,6 @@ Each call to `ele` will return the newly created child node. The `up` method pro
 
 ```js
 root.ele('child')
-      .att('attribute', 'value')
-      .txt('element text')
   .up() // we are back at the root element
   .txt('root element text');
 ```
@@ -132,7 +130,7 @@ root.ele('first')
     .root()); // returns root
 ```
 
-The `doc` method will return the XML document itself (actually it will return a ghost node at the very top of the document tree).
+The `doc` method will return the XML document itself. `doc` can be called from anywhere in the document.
 
 ```js
 root.doc().toString(); // Convert the entire document to string
