@@ -127,7 +127,7 @@ root.ele('first')
     .ele('second')
     .prev() // returns first
     .next() // returns second
-    .root()); // returns root
+    .root(); // returns root
 ```
 
 The `doc` method will return the XML document itself. `doc` can be called from anywhere in the document.
