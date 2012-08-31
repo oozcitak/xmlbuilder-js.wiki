@@ -3,11 +3,10 @@ npm install xmlbuilder
 ```
 
 ``` js
-var doc = require('xmlbuilder').create();
-doc.begin('root')
+var xml = require('xmlbuilder').create('root');
   .ele('hello')
     .txt('xml');
-doc.toString(); // <root><hello>xml</hello></root>
+  .end(); // <?xml version="1.0"?><root><hello>xml</hello></root>
 ```
 
 See the [[Quick Start]] guide or [[Usage]] page for more detailed instructions.
