@@ -130,8 +130,8 @@ root.doc().toString(); // Convert the entire document to string
 
 ### Converting to String
 
-Once the XML document is created, it can be converted to a string by calling the `toString` method of the document. The document object is returned by the `create` method, or you can call `doc` from anywhere in the document to get the document object.
+Once the XML document is created, it can be converted to a string by calling the `end` method from anywhere in the document.
 
 ```js
-root.doc().toString({ 'pretty': true, 'indent': '  ', 'newline': '\n' });
+var xmlString = root.end({ 'pretty': true, 'indent': '  ', 'newline': '\n' });
 ```
