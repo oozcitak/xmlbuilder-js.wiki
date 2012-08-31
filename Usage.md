@@ -1,22 +1,14 @@
 ### Initialization
 
-An `XMLBuilder` instance is created by calling the `create` method of the export module:
+An `XMLBuilder` instance is created by calling the `create` method of the export module. XML declaration and document type can also be specified:
 
 ```js
-var doc = require('xmlbuilder').create();
-```
-
-The `create` method will return the new document object.
-
-The root element of the XML document is created with the `begin` method. XML declaration and document type can also be specified:
-
-```js
-var root = doc.begin('root',
+var root = require('xmlbuilder').create('root',
                      {'version': '1.0', 'encoding': 'UTF-8', 'standalone': true},
                      {'ext': 'hello.dtd'});
 ```
 
-`begin` will return the newly created root node.
+The `create` method will return the new root element.
 
 ### Creating Child Nodes
 
