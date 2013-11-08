@@ -5,7 +5,8 @@ An `XMLBuilder` instance is created by calling the `create` method of the export
 ```js
 var root = require('xmlbuilder').create('root',
                      {'version': '1.0', 'encoding': 'UTF-8', 'standalone': true},
-                     {'ext': 'hello.dtd'});
+                     {'ext': 'hello.dtd'},
+                     {'allowSurrogateChars': false});
 ```
 
 The `create` method will return the new root element.
