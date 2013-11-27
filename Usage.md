@@ -11,7 +11,7 @@ var root = require('xmlbuilder').create('root',
 
 The `create` method requires the name of the root element. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. The `allowSurrogateChars` option allows for using characters from the Unicode surrogate blocks. With the `stringify` option a set of functions can be provided which tell `XMLBuilder` how to convert values into strings. For example, the following will prepend `myns:` to all element names:
 
-```` js
+``` js
 var root = xmlbuilder.create('root', {
   stringify: {
     eleName: function(val) {
@@ -19,7 +19,7 @@ var root = xmlbuilder.create('root', {
     }
   }
 });
-````
+```
 
 The `create` method will return the new root element. 
 
