@@ -6,7 +6,7 @@ An `XMLBuilder` instance is created by calling the `create` method of the export
 var root = require('xmlbuilder').create('root',
                      {'version': '1.0', 'encoding': 'UTF-8', 'standalone': true},
                      {'ext': 'hello.dtd'},
-                     {'allowSurrogateChars': false});
+                     {'allowSurrogateChars': false, 'headless': false});
 ```
 
 The `create` method will return the new root element.
@@ -102,6 +102,15 @@ ele.com('some comment here');
 
 `com` will return its parent node.
 
+### Processing instructions
+
+XML processing instructions are created with the `instruction` method (can also be abbreviated to `ins` or `i`).
+
+```js
+ele.ins('xml-stylesheet', 'type="text/xsl" href="style.xsl"');
+```
+
+`ins` will return its parent node.
 ### Traversing the Document Tree
 
 Each call to `ele` will return the newly created child node. The `up` method provides a means to return back to the parent node after creating the child node (can also be abbreviated to `u`).
@@ -126,7 +135,7 @@ root.ele('first')
 The `doc` method will return the XML document itself. `doc` can be called from anywhere in the document.
 
 ```js
-root.doc().toString(); // Convert the entire document to string
+root.doc().end(); // Convert the entire document to string
 ```
 
 ### Converting to String
