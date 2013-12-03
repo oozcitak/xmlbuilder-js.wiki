@@ -4,9 +4,9 @@ An `XMLBuilder` instance is created by calling the `create` method of the export
 
 ```js
 var root = require('xmlbuilder').create('root',
-                     {'version': '1.0', 'encoding': 'UTF-8', 'standalone': true},
-                     {'ext': 'hello.dtd'},
-                     {'allowSurrogateChars': false, 'headless': false, 'stringify': {}});
+                     {version: '1.0', encoding: 'UTF-8', standalone: true},
+                     {ext: 'hello.dtd'},
+                     {allowSurrogateChars: false, headless: false, stringify: {}});
 ```
 
 The `create` method requires the name of the root element. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. The `allowSurrogateChars` option allows for using characters from the Unicode surrogate blocks. With the `stringify` option a set of functions can be provided which tell `XMLBuilder` how to convert values into strings. For example, the following will prepend `myns:` to all element names:
@@ -155,5 +155,5 @@ root.doc().end(); // Convert the entire document to string
 Once the XML document is created, it can be converted to a string by calling the `end` method from anywhere in the document.
 
 ```js
-var xmlString = root.end({ 'pretty': true, 'indent': '  ', 'newline': '\n' });
+var xmlString = root.end({ pretty: true, indent: '  ', newline: '\n' });
 ```
