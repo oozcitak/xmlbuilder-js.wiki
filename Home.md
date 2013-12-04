@@ -9,4 +9,4 @@ var xml = require('xmlbuilder')
             .end(); // <?xml version="1.0"?><root><hello>xml</hello></root>
 ```
 
-See the [[Quick Start]] guide or [[Usage]] page for more detailed instructions.
+See the [[Usage]] page for more detailed instructions.
