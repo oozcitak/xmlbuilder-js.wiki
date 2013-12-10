@@ -68,10 +68,9 @@ var obj = {
 
 var ele = root.ele(obj);
 ```
+See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/Conversion-From-Object) for conversion details. When called with an object, `element`, `insertBefore` and `insertAfter` will return the last top level child node.
 
-When called with an object `element`, `insertBefore` and `insertAfter` will return the last top level child node.
-
-Child nodes can also be created with the `node` method (can also be abbreviated to `nod` or `n`). The only difference between `node` and `element` is that `node` does not expand objects (i.e. its first argument must be a string).
+Child nodes can also be created with the `node` method (can also be abbreviated to `nod` or `n`). The difference between `node` and `element` is that `node` does not expand objects (i.e. its first argument must be a string).
 
 ### Deleting Nodes
 
