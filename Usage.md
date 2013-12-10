@@ -46,6 +46,33 @@ var ele = root.ele('third')
 
 `element`, `insertBefore` and `insertAfter` will return the newly created child node.
 
+Child nodes can also be created by passing an object to the `element` function. Here is an example:
+
+```js
+var obj = {
+  person: {
+    name: "John",
+    '@age': 35,
+    address: {
+      city: "Istanbul"
+    },
+    '#list': [
+      { phone: { '#text': "555-1234", '@type': 'home' } }, 
+      { phone: { '#text': "555-1235", '@type': 'mobile' } }
+    ],
+    id: function() {
+      return 42;
+    }
+  }
+};
+
+var ele = root.ele(obj);
+```
+
+When called with an object `element`, `insertBefore` and `insertAfter` will return the last top level child node.
+
+Child nodes can also be created with the `node` method (can also be abbreviated to `nod` or `n`). The only difference between `node` and `element` is that `node` does not expand objects (i.e. its first argument must be a string).
+
 ### Deleting Nodes
 
 Child nodes are deleted with the `remove` method.
