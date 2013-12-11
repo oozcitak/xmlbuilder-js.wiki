@@ -34,18 +34,16 @@ The resulting XML will be:
 </person>
 ```
 ### Objects
-Objects will be expanded recursively and each name-value pair is converted to an XML node. If the value is a function, it will be evaluated and its return value will be the node value.
+Objects will be expanded recursively and each name-value pair is converted to an XML node.
 ``` js
 root.ele({
   person: { 
-    id: function() { return 42; },
     name: "John"
   }
 });
 ```
 ``` xml
 <person>
-  <id>42</id>
   <name>John</name>
 </person>
 ```
@@ -66,6 +64,41 @@ root.ele({
   <two/>
   <three val="3"/>
 </numbers>
+```
+### Functions
+If a function is passed as an object value, it will be evaluated and its return value will be the node value.
+``` js
+root.ele({
+  row: { 
+    id: function() { return 42; }
+  }
+});
+```
+``` xml
+<row>
+  <id>42</id>
+</row>
+```
+Functions can return objects and array which will be passed recursively to the `element` function to create child nodes.
+``` js
+root.ele({
+  squares: function() {
+    var results = [];
+    for (var i = 1; i <= 5; i = ++) {
+      results.push({ data: { '@x': i, '@y': i * i } });
+    }
+    return results;
+  }
+});
+```
+``` xml
+<squares>
+  <data x="1" y="1"/>
+  <data x="2" y="4"/>
+  <data x="3" y="9"/>
+  <data x="4" y="16"/>
+  <data x="5" y="25"/>
+</squares>
 ```
 ### Decorators
 XML attributes and special nodes are recognized with decorator strings. For example, if an object name starts with `@`, it will be converted to an XML attribute. Decorators can be customized while calling the `create` method. Default decorators are shown below.
