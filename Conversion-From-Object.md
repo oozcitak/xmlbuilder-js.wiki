@@ -136,7 +136,7 @@ Processing instruction decorator (default `?`) marks its name-value pair as an X
 root.ele({ 
   person: {
     name: "John",
-    "!target": "content"
+    "?target": "content"
   }
 });
 ```
