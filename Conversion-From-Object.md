@@ -84,7 +84,7 @@ Functions can return objects and array which will be passed recursively to the `
 root.ele({
   squares: function() {
     var results = [];
-    for (var i = 1; i <= 5; i = ++) {
+    for (var i = 1; i <= 5; i++) {
       results.push({ data: { '@x': i, '@y': i * i } });
     }
     return results;
