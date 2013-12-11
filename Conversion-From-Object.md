@@ -129,6 +129,22 @@ root.ele({
   <name>John</name>
 </person>
 ```
+#### Processing Instruction Decorator
+Processing instruction decorator (default `!`) marks its name-value pair as an XML processing instruction. Those instructions are collected and applied to the parent node.
+``` js
+root.ele({ 
+  person: {
+    name: "John",
+    "!target": "content"
+  }
+});
+```
+``` xml
+<?target content?>
+<person>
+  <name>John</name>
+</person>
+```
 #### Text Decorator
 Text decorator (default `#text`) marks its value as a text node.
 ``` js
