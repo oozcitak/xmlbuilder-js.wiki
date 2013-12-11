@@ -106,6 +106,7 @@ XML attributes and special nodes are recognized with decorator strings. For exam
 var root = xmlbuilder.create(obj, {
   stringify: {
     convertAttKey: '@',
+    convertPIKey: '!',
     convertTextKey: '#text',
     convertCDataKey: '#cdata',
     convertCommentKey: '#comment',
