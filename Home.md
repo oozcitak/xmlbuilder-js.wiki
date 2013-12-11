@@ -1,6 +1,6 @@
 ### Initialization
 
-An `XMLBuilder` instance is created by calling the `create` method of the export module. XML declaration and document type can also be specified:
+An `XMLBuilder` is created by calling the `create` method of the module. XML declaration and document type can also be specified:
 
 ```js
 var root = require('xmlbuilder').create('root',
