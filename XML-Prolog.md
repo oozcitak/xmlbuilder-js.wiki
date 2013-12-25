@@ -93,7 +93,7 @@ dtd.ele('title', '(#PCDATA)');
 Attribute-list declarations can be created by calling `attList` inside the DTD (can also be abbreviated to `att`).
 ``` js
 dtd.att('img', 'height', 'CDATA', '#REQUIRED');
-dtd.att('img', 'visible', '(yes|no)', '#DEFAULT', "yes");
+dtd.att('img', 'visible', '(yes|no)', '#DEFAULT', 'yes');
 ```
 `att` will return its parent DTD object.
 #### Entity Declarations
@@ -118,7 +118,7 @@ dtd.not('fs-nt', { pubID: 'FS Network Reader 1.0', sysID: 'http://my.fs.com/read
 ```
 `not` will return its parent DTD object.
 #### CDATA, Processing Instructions and Comments
-CDATA, Processing instruction and comment nodes can be created inside the DTD by calling `dat`, `ins` and `com` respectively. Their usage is described in the [wiki](https://github.com/oozcitak/xmlbuilder-js/wiki).
+CDATA, processing instruction and comment nodes can be created inside the DTD by calling `dat`, `ins` and `com` respectively. Their usage is described in the [wiki](https://github.com/oozcitak/xmlbuilder-js/wiki).
 #### Ending the DTD
 Once the DTD is built, `root` or `up` is called to return to the XML root element and continue building the XML document.
 ``` js
