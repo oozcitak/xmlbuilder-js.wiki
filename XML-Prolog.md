@@ -83,20 +83,20 @@ The resulting XML will be:
   <body/>
 </html>
 ```
-#### Element Type Declarations
+##### Element Type Declarations
 Element type declarations can be created by calling `element` inside the DTD (can also be abbreviated to `ele`).
 ``` js
 dtd.ele('title', '(#PCDATA)');
 ```
 `ele` will return its parent DTD object.
-#### Attribute-List Declarations
+##### Attribute-List Declarations
 Attribute-list declarations can be created by calling `attList` inside the DTD (can also be abbreviated to `att`).
 ``` js
 dtd.att('img', 'height', 'CDATA', '#REQUIRED');
 dtd.att('img', 'visible', '(yes|no)', '#DEFAULT', 'yes');
 ```
 `att` will return its parent DTD object.
-#### Entity Declarations
+##### Entity Declarations
 General entity declarations can be created by calling `entity` inside the DTD (can also be abbreviated to `ent`).
 ``` js
 dtd.ent('entityname', 'value');
@@ -110,16 +110,16 @@ dtd.pent('entityname', { sysID: 'http://www.myspec.com/ent' });
 dtd.ent('entityname', { pubID: '-//MY//SPEC ENT//EN', sysID: 'http://www.myspec.com/ent' });
 ```
 `ent` and `pent` will return the parent DTD object.
-#### Notation Declarations
+##### Notation Declarations
 Notation declarations can be created by calling `notation` inside the DTD (can also be abbreviated to `not`).
 ``` js
 dtd.not('fs', { sysID: 'http://my.fs.com/reader' });
 dtd.not('fs-nt', { pubID: 'FS Network Reader 1.0', sysID: 'http://my.fs.com/reader' });
 ```
 `not` will return its parent DTD object.
-#### CDATA, Processing Instructions and Comments
+##### CDATA, Processing Instructions and Comments
 CDATA, processing instruction and comment nodes can be created inside the DTD by calling `dat`, `ins` and `com` respectively. Their usage is described in the [wiki](https://github.com/oozcitak/xmlbuilder-js/wiki).
-#### Ending the DTD
+##### Ending the DTD
 Once the DTD is built, `root` or `up` is called to return to the XML root element and continue building the XML document.
 ``` js
 dtd.root()
