@@ -122,5 +122,5 @@ CDATA, processing instruction and comment nodes can be created inside the DTD by
 ##### Ending the DTD
 Once the DTD is built, `root` or `up` is called to return to the XML root element and continue building the XML document.
 ``` js
-dtd.root()
+dtd.root();
 ```
