@@ -115,6 +115,7 @@ var root = xmlbuilder.create(obj, {
   }
 });
 ```
+Decorator strings will be ignored if the builder was created with the `ignoreDecorators` flag.
 #### Attribute Decorator
 Attribute decorator (default `@`) marks its name-value pair as an attribute. Those attributes are collected and applied to the parent node.
 ``` js
