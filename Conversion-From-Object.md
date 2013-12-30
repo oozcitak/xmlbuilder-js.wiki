@@ -212,7 +212,7 @@ root.ele({
 </person>
 ```
 #### List Decorator
-List decorator (default `#list`) marks its value as a list of nodes. In this case, a parent node will not be created; list items will be appended to the immediate parent node.
+List decorator (default `#list`) marks its value as a list of nodes. In this case, a parent node will not be created; list items will be appended to the immediate parent node. This is useful when multiple child nodes with the same name need to be created, since JS objects cannot contain duplicate keys.
 ``` js
 root.ele({ 
   person: {
