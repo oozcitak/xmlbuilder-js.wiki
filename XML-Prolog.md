@@ -107,7 +107,7 @@ Paremeter entity declarations can be created by calling `pEntity` inside the DTD
 ``` js
 dtd.pent('entityname', 'value');
 dtd.pent('entityname', { sysID: 'http://www.myspec.com/ent' });
-dtd.ent('entityname', { pubID: '-//MY//SPEC ENT//EN', sysID: 'http://www.myspec.com/ent' });
+dtd.pent('entityname', { pubID: '-//MY//SPEC ENT//EN', sysID: 'http://www.myspec.com/ent' });
 ```
 `ent` and `pent` will return the parent DTD object.
 ##### Notation Declarations
