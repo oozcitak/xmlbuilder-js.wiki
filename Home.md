@@ -6,7 +6,8 @@ An XML document is created by calling the `create` method of the module.
 var root = require('xmlbuilder').create('root',
                      {version: '1.0', encoding: 'UTF-8', standalone: true},
                      {pubid: null, sysid: null},
-                     {allowSurrogateChars: false, headless: false, ignoreDecorators: false, stringify: {}});
+                     {allowSurrogateChars: false, skipNullAttributes: false, 
+                      headless: false, ignoreDecorators: false, stringify: {}});
 ```
 
 The `create` method requires the name of the root element. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. It is also possible to define the internal subset of the DTD. See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/XML-Prolog) for details.
