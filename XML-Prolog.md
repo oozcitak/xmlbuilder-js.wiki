@@ -68,7 +68,7 @@ An internal subset can be created by calling declaration functions described bel
 builder.create('html')
   .dtd()
     .com('internal subset')
-    .ele('title', '(#PCDATA)')
+    .ele('body', '(#PCDATA)')
   .up()
   .ele('body');
 ```
