@@ -2,8 +2,8 @@ The XML prolog is usually created with the `create` method.
 ``` js
 var root = require('xmlbuilder').create('xbel',
                      { version: '1.0', encoding: 'UTF-8'},
-                     { pubid: '+//IDN python.org//DTD XML Bookmark Exchange Language 1.0//EN//XML', 
-                       sysid: 'http://www.python.org/topics/xml/dtds/xbel-1.0.dtd'
+                     { pubID: '+//IDN python.org//DTD XML Bookmark Exchange Language 1.0//EN//XML', 
+                       sysID: 'http://www.python.org/topics/xml/dtds/xbel-1.0.dtd'
                      }
                   );
 ```
