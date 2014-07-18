@@ -231,3 +231,20 @@ root.ele({
   <phone>555-1235</phone>
 </person>
 ```
+`#list` can usually be omitted, since arrays are automatically expanded.
+``` js
+root.ele({ 
+  person: [
+    { name: "John" },
+    { phone: "555-1234" },
+    { phone: "555-1235" }
+  ]
+});
+```
+``` xml
+<person>
+  <name>John</name>
+  <phone>555-1234</phone>
+  <phone>555-1235</phone>
+</person>
+```
