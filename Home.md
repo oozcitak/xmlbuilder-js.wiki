@@ -5,7 +5,7 @@ An XML document is created by calling the `create` method of the module.
 ```js
 var root = require('xmlbuilder').create('root',
                      {version: '1.0', encoding: 'UTF-8', standalone: true},
-                     {pubid: null, sysid: null},
+                     {pubID: null, sysID: null},
                      {allowSurrogateChars: false, skipNullAttributes: false, 
                       headless: false, ignoreDecorators: false, stringify: {}});
 ```
