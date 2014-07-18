@@ -54,7 +54,7 @@ root.ele({
   numbers: [ 
     "one", 
     "two",
-    three: { "@val": 3 }
+    { three: { "@val": 3 } }
   ]
 });
 ```
