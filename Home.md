@@ -32,9 +32,9 @@ Child nodes are created with the `element` method (can also be abbreviated to `e
 
 ```js
 var ele = root.ele('child',
-                   'element text',
                    {'attribute': 'value',
-                    'attribute2': 'value2'});
+                    'attribute2': 'value2'},
+                   'element text');
 ```
 
 Element attributes and text are optional and can be specified later with the `att` and `txt` methods.
