@@ -186,3 +186,9 @@ Once the XML document is created, it can be converted to a string by calling the
 ```js
 var xmlString = root.end({ pretty: true, indent: '  ', newline: '\n' });
 ```
+Instead of the entire XML file, fragments can be created by calling the `toString` method of a child element.
+
+```js
+root.ele('child')
+  .toString({ pretty: true, indent: '  ', offset: 1, newline: '\n' }) // convert only the child element to string
+```
