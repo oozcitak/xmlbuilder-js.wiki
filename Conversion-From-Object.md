@@ -79,7 +79,7 @@ root.ele({
   <id>42</id>
 </row>
 ```
-Functions can return objects and array which will be passed recursively to the `element` function to create child nodes.
+Functions can return objects and arrays which will be passed recursively to the `element` function to create child nodes.
 ``` js
 root.ele({
   squares: function() {
