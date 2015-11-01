@@ -7,9 +7,9 @@ var obj = {
     address: {
       city: "Istanbul"
     },
-    '#list': [
-      { phone: { '#text': "555-1234", '@type': 'home' } }, 
-      { phone: { '#text': "555-1235", '@type': 'mobile' } }
+    phone: [
+      { '#text': "555-1234", '@type': 'home' }, 
+      { '#text': "555-1235", '@type': 'mobile' }
     ],
     id: function() {
       return 42;
@@ -51,7 +51,7 @@ root.ele({
 Arrays will also be expanded and each array item is converted to an XML node.
 ```js
 root.ele({
-  numbers: [ 
+  number: [ 
     "one", 
     "two",
     { three: { "@val": 3 } }
@@ -59,11 +59,11 @@ root.ele({
 });
 ```
 ``` xml
-<numbers>
-  <one/>
-  <two/>
+<number>one</number>
+<number>two</number>
+<number>
   <three val="3"/>
-</numbers>
+</number>
 ```
 ### Functions
 If a function is passed as an object value, it will be evaluated and its return value will be the node value.
@@ -80,26 +80,6 @@ root.ele({
 </row>
 ```
 Functions can return objects and arrays which will be passed recursively to the `element` function to create child nodes.
-``` js
-root.ele({
-  squares: function() {
-    var results = [];
-    for (var i = 1; i <= 5; i++) {
-      results.push({ data: { '@x': i, '@y': i * i } });
-    }
-    return results;
-  }
-});
-```
-``` xml
-<squares>
-  <data x="1" y="1"/>
-  <data x="2" y="4"/>
-  <data x="3" y="9"/>
-  <data x="4" y="16"/>
-  <data x="5" y="25"/>
-</squares>
-```
 ### Decorators
 XML attributes and special nodes are recognized with decorator strings. For example, if an object name starts with `@`, it will be converted to an XML attribute. Decorators can be customized while calling the `create` method. Default decorators are shown below.
 ``` js
@@ -110,8 +90,7 @@ var root = xmlbuilder.create(obj, {
     convertTextKey: '#text',
     convertCDataKey: '#cdata',
     convertCommentKey: '#comment',
-    convertRawKey: '#raw',
-    convertListKey: '#list'
+    convertRawKey: '#raw'
   }
 });
 ```
@@ -209,42 +188,5 @@ root.ele({
 <person>
   <name>John</name>
   &<>&
-</person>
-```
-#### List Decorator
-List decorator (default `#list`) marks its value as a list of nodes. In this case, a parent node will not be created; list items will be appended to the immediate parent node. This is useful when multiple child nodes with the same name need to be created, since JS objects cannot contain duplicate keys.
-``` js
-root.ele({ 
-  person: {
-    name: "John",
-    '#list': [
-      { phone: "555-1234" },
-      { phone: "555-1235" }
-    ]
-  }
-});
-```
-``` xml
-<person>
-  <name>John</name>
-  <phone>555-1234</phone>
-  <phone>555-1235</phone>
-</person>
-```
-`#list` can usually be omitted, since arrays are automatically expanded.
-``` js
-root.ele({ 
-  person: [
-    { name: "John" },
-    { phone: "555-1234" },
-    { phone: "555-1235" }
-  ]
-});
-```
-``` xml
-<person>
-  <name>John</name>
-  <phone>555-1234</phone>
-  <phone>555-1235</phone>
 </person>
 ```
