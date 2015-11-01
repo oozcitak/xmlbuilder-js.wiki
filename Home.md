@@ -59,9 +59,9 @@ var obj = {
     address: {
       city: "Istanbul"
     },
-    '#list': [
-      { phone: { '#text': "555-1234", '@type': 'home' } }, 
-      { phone: { '#text': "555-1235", '@type': 'mobile' } }
+    phone: [
+      { '#text': "555-1234", '@type': 'home' }, 
+      { '#text': "555-1235", '@type': 'mobile' }
     ],
     id: function() {
       return 42;
