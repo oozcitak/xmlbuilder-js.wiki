@@ -65,6 +65,16 @@ root.ele({
   <three val="3"/>
 </number>
 ```
+Arrays are expanded in a different way if the builder was created with the `separateArrayItems` flag. In this the case, the above example results in:
+``` xml
+<root>
+  <number>
+    <one/>
+    <two/>
+    <three val="3"/>
+  </number>
+</root>
+```
 ### Functions
 If a function is passed as an object value, it will be evaluated and its return value will be the node value.
 ``` js
