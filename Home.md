@@ -1,6 +1,6 @@
 ### Initialization
 
-An XML document is created by calling the `create` method of the module.
+An XML document is created by calling the `create` method of the module. All arguments and their default values are shown below.
 
 ```js
 var root = require('xmlbuilder').create('root',
