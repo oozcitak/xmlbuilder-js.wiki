@@ -186,7 +186,7 @@ root.doc().end(); // Convert the entire document to string
 Once the XML document is created, it can be converted to a string by calling the `end` method from anywhere in the document.
 
 ```js
-var xmlString = root.end({ pretty: true, indent: '  ', newline: '\n' });
+var xmlString = root.end({ pretty: true, indent: '  ', newline: '\n', allowEmpty: false });
 ```
 Instead of the entire XML file, fragments can be created by calling the `toString` method of a child element.
 
