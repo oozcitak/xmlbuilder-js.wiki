@@ -45,8 +45,8 @@ There are also the `insertBefore` and `insertAfter` methods for creating child n
 
 ```js
 var ele = root.ele('third')
-              .insertBefore('first') // Insert the first node before third
-              .insertAfter('second')); // Insert the second node after first
+              .insertBefore('first')  // Insert the first node before third
+              .insertAfter('second'); // Insert the second node after first
 ```
 
 `element`, `insertBefore` and `insertAfter` will return the newly created child node.
