@@ -188,6 +188,15 @@ Once the XML document is created, it can be converted to a string by calling the
 ```js
 var xmlString = root.end({ pretty: true, indent: '  ', newline: '\n', allowEmpty: false });
 ```
+If `allowEmpty` is set, empty nodes will not be self-closed, for example:
+
+```js
+require('xmlbuilder').create('root').end({ allowEmpty: true});
+```
+```xml
+<?xml version="1.0"?><root></root>
+```
+
 Instead of the entire XML file, fragments can be created by calling the `toString` method of a child element.
 
 ```js
