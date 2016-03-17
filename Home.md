@@ -1,6 +1,6 @@
 ### Initialization
 
-An XML document is created by calling the `create` method of the module. All arguments and their default values are shown below.
+An XML document is created by calling the `create` function of the module. All arguments and their default values are shown below.
 
 ```js
 var root = require('xmlbuilder').create('root',
@@ -12,9 +12,9 @@ var root = require('xmlbuilder').create('root',
                       stringify: {}});
 ```
 
-The `create` method requires the name of the root element. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. It is also possible to define the internal subset of the DTD. See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/XML-Prolog) for details.
+The `create` function requires the name of the root node. It is not possible to add attributes to the root node here but `create` can be chained with `att` to set root node properties. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. It is also possible to define the internal subset of the DTD. See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/XML-Prolog) for details.
 
-The `allowSurrogateChars` option allows for using characters from the Unicode surrogate blocks. `stringify` provides a set of functions which tell `XMLBuilder` how to convert values into strings. For example, the following will prepend `myns:` to all element names:
+The `allowSurrogateChars` option allows for using characters from the Unicode surrogate blocks. `stringify` provides a set of functions which tell `XMLBuilder` how to convert values into strings. For example, the following will prepend `myns:` to all node names:
 
 ``` js
 var root = xmlbuilder.create('root', {
@@ -26,22 +26,22 @@ var root = xmlbuilder.create('root', {
 });
 ```
 
-The `create` method will return the new root element. 
+The `create` function will return the new root node. 
 
 ### Creating Child Nodes
 
-Child nodes are created with the `element` method (can also be abbreviated to `ele` or `e`).
+Child nodes are created with the `element` function (can also be abbreviated to `ele` or `e`).
 
 ```js
 var ele = root.ele('child',
                    {'attribute': 'value',
                     'attribute2': 'value2'},
-                   'element text');
+                   'node text');
 ```
 
-Element attributes and text are optional and can be specified later with the `att` and `txt` methods.
+Node attributes and text are optional and can be specified later with the `att` and `txt` functions.
 
-There are also the `insertBefore` and `insertAfter` methods for creating child nodes. They accept the same arguments as the `element` method.
+There are also the `insertBefore` and `insertAfter` functions for creating child nodes. They accept the same arguments as the `element` function.
 
 ```js
 var ele = root.ele('third')
@@ -75,11 +75,11 @@ var ele = root.ele(obj);
 ```
 See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/Conversion-From-Object) for conversion details. When called with an object, `element`, `insertBefore` and `insertAfter` will return the last top level child node.
 
-Child nodes can also be created with the `node` method (can also be abbreviated to `nod` or `n`). The difference between `node` and `element` is that `node` does not expand objects (i.e. its first argument must be a string).
+Child nodes can also be created with the `node` function (can also be abbreviated to `nod` or `n`). The difference between `node` and `element` is that `node` does not expand objects (i.e. its first argument must be a string).
 
 ### Deleting Nodes
 
-Child nodes are deleted with the `remove` method.
+Child nodes are deleted with the `remove` function.
 
 ```js
 var ele = root.ele('delete me')
@@ -91,13 +91,13 @@ var ele = root.ele('delete me')
 
 ### Attributes
 
-Node attributes are created with the `attribute` method (can also be abbreviated to `att` or `a`). `attribute` will create a new attribute or overwrite the attribute value if it already exists.
+Node attributes are created with the `attribute` function (can also be abbreviated to `att` or `a`). `attribute` will create a new attribute or overwrite the attribute value if it already exists.
 
 ```js
 ele.att('attribute', 'value');
 ```
 
-Attributes can be deleted with the `removeAttribute` method.
+Attributes can be deleted with the `removeAttribute` function.
 
 ```js
 ele.removeAttribue('attribute');
@@ -107,17 +107,17 @@ ele.removeAttribue('attribute');
 
 ### Text Nodes
 
-Text nodes are created with the `text` method (can also be abbreviated to `txt` or `t`).
+Text nodes are created with the `text` function (can also be abbreviated to `txt` or `t`).
 
 ```js
-ele.txt('element text');
+ele.txt('node text');
 ```
 
 `txt` will return its parent node.
 
 ### Raw Text Nodes
 
-Raw text nodes are created with the `raw` method (can also be abbreviated to `r`).
+Raw text nodes are created with the `raw` function (can also be abbreviated to `r`).
 
 ```js
 ele.raw('this will not be escaped');
@@ -127,7 +127,7 @@ ele.raw('this will not be escaped');
 
 ### CDATA Nodes
 
-CDATA nodes are created with the `cdata` method (can also be abbreviated to `dat` or `d`). The `value` should not include  CDATA delimiters
+CDATA nodes are created with the `cdata` function (can also be abbreviated to `dat` or `d`). The `value` should not include  CDATA delimiters
 
 ```js
 ele.dat('this will be surrounded by CDATA delimiters');
@@ -137,7 +137,7 @@ ele.dat('this will be surrounded by CDATA delimiters');
 
 ### Comment Nodes
 
-XML comments are created with the `comment` method (can also be abbreviated to `com` or `c`).
+XML comments are created with the `comment` function (can also be abbreviated to `com` or `c`).
 
 ```js
 ele.com('some comment here');
@@ -147,7 +147,7 @@ ele.com('some comment here');
 
 ### Processing instructions
 
-XML processing instructions are created with the `instruction` method (can also be abbreviated to `ins` or `i`).
+XML processing instructions are created with the `instruction` function (can also be abbreviated to `ins` or `i`).
 
 ```js
 ele.ins('xml-stylesheet', 'type="text/xsl" href="style.xsl"');
@@ -156,15 +156,15 @@ ele.ins('xml-stylesheet', 'type="text/xsl" href="style.xsl"');
 `ins` will return its parent node.
 ### Traversing the Document Tree
 
-Each call to `ele` will return the newly created child node. The `up` method provides a means to return back to the parent node after creating the child node (can also be abbreviated to `u`).
+Each call to `ele` will return the newly created child node. The `up` function provides a means to return back to the parent node after creating the child node (can also be abbreviated to `u`).
 
 ```js
 root.ele('child')
-  .up() // we are back at the root element
-  .txt('root element text');
+  .up() // we are back at the root node
+  .txt('root node text');
 ```
 
-There are also the `prev` and `next` methods which return the node before and after the current node. The `root` method can be used to get to the document's root node from anywhere in the document.
+There are also the `prev` and `next` functions which return the node before and after the current node. The `root` function can be used to get to the document's root node from anywhere in the document.
 
 ```js
 root.ele('first')
@@ -175,7 +175,7 @@ root.ele('first')
     .root(); // returns root
 ```
 
-The `doc` method will return the XML document itself. `doc` can be called from anywhere in the document.
+The `doc` function will return the XML document itself. `doc` can be called from anywhere in the document.
 
 ```js
 root.doc().end(); // Convert the entire document to string
@@ -183,7 +183,7 @@ root.doc().end(); // Convert the entire document to string
 
 ### Converting to String
 
-Once the XML document is created, it can be converted to a string by calling the `end` method from anywhere in the document.
+Once the XML document is created, it can be converted to a string by calling the `end` function from anywhere in the document.
 
 ```js
 var xmlString = root.end({ pretty: true, indent: '  ', newline: '\n', allowEmpty: false });
@@ -197,9 +197,9 @@ require('xmlbuilder').create('root').end({ allowEmpty: true});
 <?xml version="1.0"?><root></root>
 ```
 
-Instead of the entire XML file, fragments can be created by calling the `toString` method of a child element.
+Instead of the entire XML file, fragments can be created by calling the `toString` function of a child node.
 
 ```js
 root.ele('child')
-  .toString({ pretty: true, indent: '  ', offset: 1, newline: '\n' }) // convert only the child element to string
+  .toString({ pretty: true, indent: '  ', offset: 1, newline: '\n' }) // convert only the child node to string
 ```
