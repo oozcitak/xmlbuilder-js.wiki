@@ -1,4 +1,4 @@
-The XML prolog is usually created with the `create` method.
+The XML prolog is usually created with the `create` function.
 ``` js
 var root = require('xmlbuilder').create('xbel',
                      { version: '1.0', encoding: 'UTF-8'},
@@ -28,7 +28,7 @@ The resulting XML will be:
   <node/>
 </root>
 ```
-The `dec` method will return the root node.
+The `dec` function will return the root node.
 ### Document Type Definition
 The DTD can also be created at a later time by calling `doctype` from anywhere in the document (can also be abbreviated to `dtd`).
 ``` js
@@ -61,7 +61,7 @@ builder.create('html').dtd();
 ``` xml
 <!DOCTYPE html>
 ```
-The `dtd` method will return the DTD object. To continue building the XML nodes, either `up` or `root` can be called to go back to the root element.
+The `dtd` function will return the DTD object. To continue building the XML nodes, either `up` or `root` can be called to go back to the root node.
 #### DTD Internal Subset
 An internal subset can be created by calling declaration functions described below inside the `dtd`.
 ``` js
@@ -120,7 +120,7 @@ dtd.not('fs-nt', { pubID: 'FS Network Reader 1.0', sysID: 'http://my.fs.com/read
 ##### CDATA, Processing Instructions and Comments
 CDATA, processing instruction and comment nodes can be created inside the DTD by calling `dat`, `ins` and `com` respectively. Their usage is described in the [wiki](https://github.com/oozcitak/xmlbuilder-js/wiki).
 ##### Ending the DTD
-Once the DTD is built, `root` or `up` is called to return to the XML root element and continue building the XML document.
+Once the DTD is built, `root` or `up` is called to return to the XML root node and continue building the XML document.
 ``` js
 dtd.root();
 ```
