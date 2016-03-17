@@ -89,7 +89,7 @@ root.ele({
 ```
 Functions can return objects and arrays which will be passed recursively to the `element` function to create child nodes.
 ### Decorators
-XML attributes and special nodes are recognized with decorator strings. For example, if an object name starts with `@`, it will be converted to an XML attribute. Decorators can be customized while calling the `create` method. Default decorators are shown below.
+XML attributes and special nodes are recognized with decorator strings. For example, if an object name starts with `@`, it will be converted to an XML attribute. Decorators can be customized while calling the `create` function. Default decorators are shown below.
 ``` js
 var root = xmlbuilder.create(obj, {
   stringify: {
