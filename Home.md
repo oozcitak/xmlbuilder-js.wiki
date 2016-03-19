@@ -197,9 +197,10 @@ If `allowEmpty` is set, empty nodes will not be self-closed, for example:
 
 ```js
 require('xmlbuilder').create('root').end({ allowEmpty: true});
-```
-```xml
+// with allowEmpty: true
 <?xml version="1.0"?><root></root>
+// with allowEmpty: false
+<?xml version="1.0"?><root/>
 ```
 
 Instead of the entire XML file, fragments can be created by calling the `toString` function of a child node.
