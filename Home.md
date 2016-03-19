@@ -203,3 +203,28 @@ Instead of the entire XML file, fragments can be created by calling the `toStrin
 root.ele('child')
   .toString({ pretty: true, indent: '  ', offset: 1, newline: '\n' }) // convert only the child node to string
 ```
+
+### XML Writers
+
+The `end` function uses the built-in XML writer for converting the XML document to string. There is also a built-in stream writer that can used as follows:
+```js
+var builder = require('xmlbuilder');
+var writer = builder.streamWriter(process.stdout); // pass a writable stream
+var doc = builder.create('root')... // create the document
+doc.end(writer); // call end to pass the XML document to the string writer
+```
+If you need to write your own XML writer, you just need to create an object that contains a function property named `document` which will receive the XML document when the `end` function is called.
+```js
+function MyWriter() {
+  this.document = function(doc) {
+    // doc contains the XML document object.
+    // Built-in writers contain functions to write the 
+    // XML declaration, document type definition and
+    // the root node which in turn writes child nodes
+    // recursively.
+    //   doc.dec(): the XML declaration
+    //   doc.dtd(): the XML document type definition
+    //   doc.root(): the root node
+  }
+}
+```
