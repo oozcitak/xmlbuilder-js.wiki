@@ -252,4 +252,8 @@ function MyWriter() {
     //   doc.root(): the root node
   }
 }
+
+// Use the custom writer
+var writer = new MyWriter();
+var doc = builder.create('root').end(writer);
 ```
