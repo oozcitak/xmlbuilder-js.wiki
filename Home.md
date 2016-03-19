@@ -206,14 +206,39 @@ root.ele('child')
 
 ### XML Writers
 
-The `end` function uses the built-in XML writer for converting the XML document to string. There is also a built-in stream writer that can used as follows:
+The `end` function uses the built-in XML writer for converting the XML document to string. Converter functions can be customized while calling `end`:
+
+```js
+require('xmlbuilder').create('root').end({
+  writer: { 
+    document: function(doc) { },
+    attribute: function(doc) { },
+    cdata: function(node, level) { },
+    comment: function(node, level) { },
+    declaration: function(node, level) { },
+    docType: function(node, level) { },
+    element: function(node, level) { },
+    processingInstruction: function(node, level) { },
+    raw: function(node, level) { },
+    text: function(node, level) { },
+    dtdAttList: function(node, level) { },
+    dtdElement: function(node, level) { },
+    dtdEntity: function(node, level) { },
+    dtdNotation: function(node, level) { }
+  } 
+});
+```
+
+There is also a built-in stream writer that can used as follows:
 ```js
 var builder = require('xmlbuilder');
 var writer = builder.streamWriter(process.stdout); // pass a writable stream
 var doc = builder.create('root')... // create the document
 doc.end(writer); // call end to pass the XML document to the string writer
 ```
-If you need to write your own XML writer, you just need to create an object that contains a function property named `document` which will receive the XML document when the `end` function is called.
+
+If you need to write your own XML writer, you can do so by creating an object that contains a function property named `document` which will receive the XML document when the `end` function is called.
+
 ```js
 function MyWriter() {
   this.document = function(doc) {
