@@ -233,7 +233,9 @@ There is also a built-in stream writer that can used as follows:
 ```js
 var builder = require('xmlbuilder');
 var writer = builder.streamWriter(process.stdout); // pass a writable stream
-var doc = builder.create('root')... // create the document
+var doc = builder.create('root'); // build the XML document
+// ...
+// ...
 doc.end(writer); // call end to pass the XML document to the stream writer
 ```
 
