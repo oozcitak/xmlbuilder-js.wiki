@@ -119,7 +119,7 @@ root.ele({
 </person>
 ```
 #### Processing Instruction Decorator
-Processing instruction decorator (default `?`) marks its name-value pair as an XML processing instruction. Those instructions are collected and applied to the parent node.
+Processing instruction decorator (default `?`) marks its name-value pair as an XML processing instruction.
 ``` js
 root.ele({ 
   person: {
@@ -129,9 +129,10 @@ root.ele({
 });
 ```
 ``` xml
-<?target content?>
+
 <person>
   <name>John</name>
+  <?target content?>
 </person>
 ```
 #### Text Decorator
