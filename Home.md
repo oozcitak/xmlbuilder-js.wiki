@@ -28,6 +28,13 @@ var root = xmlbuilder.create('root', {
 
 The `create` function will return the new root node. 
 
+A second export function `begin` is also available to start the XML document. With `begin`, an empty document is created without the root element or the XML prolog. It accepts the same options as `create` although options related the XML prolog are ignored.
+
+``` js
+var root = xmlbuilder.begin().ele('root', { 'rootAttribute': 'value' });
+```
+
+The `begin` function will return the new _document_ node. 
 ### Creating Child Nodes
 
 Child nodes are created with the `element` function (can also be abbreviated to `ele` or `e`).
@@ -143,7 +150,9 @@ XML comments are created with the `comment` function (can also be abbreviated to
 ele.com('some comment here');
 ```
 
-`com` will return its parent node.
+There are also the `commentBefore` and `commentAfter` functions for creating comments. They accept the same arguments as the `comment` function.
+
+`com`, `commentBefore` and `commentAfter` will return their parent node.
 
 ### Processing instructions
 
@@ -153,7 +162,10 @@ XML processing instructions are created with the `instruction` function (can als
 ele.ins('xml-stylesheet', 'type="text/xsl" href="style.xsl"');
 ```
 
-`ins` will return its parent node.
+There are also the `instructionBefore` and `instructionAfter` functions for processing instructions. They accept the same arguments as the `instruction` function.
+
+`ins`, `instructionBefore` and `instructionAfter` will return their parent node.
+
 ### Traversing the Document Tree
 
 Each call to `ele` will return the newly created child node. The `up` function provides a means to return back to the parent node after creating the child node (can also be abbreviated to `u`).
@@ -260,9 +272,6 @@ function MyWriter() {
     // XML declaration, document type definition and
     // the root node which in turn writes child nodes
     // recursively.
-    //   doc.dec(): the XML declaration
-    //   doc.dtd(): the XML document type definition
-    //   doc.root(): the root node
   }
 }
 
