@@ -34,7 +34,18 @@ A second export function `begin` is also available to start the XML document. Wi
 var root = xmlbuilder.begin().ele('root', { 'rootAttribute': 'value' });
 ```
 
+`begin` can also be used with a calback function. In callback mode, the XML document will be generated in chunks and each chunk will be passed to the supplied function. In this mode, `begin` uses a different code path and the builder should use much less memory since the entire XML tree is not kept. There are a few drawbacks though. For example, traversing the document tree or adding attributes to a node after it is written is not possible. It is also not possible to remove nodes or attributes.
+
+``` js
+builder.begin(function(chunk) { process.stdout.write(chunk); })
+  .dec()
+  .ele('root')
+    .ele('xmlbuilder').up()
+  .end();
+```
+
 The `begin` function will return the new _document_ node. 
+
 ### Creating Child Nodes
 
 Child nodes are created with the `element` function (can also be abbreviated to `ele` or `e`).
