@@ -36,7 +36,7 @@ A second export function `begin` is also available to start the XML document. Wi
 var root = xmlbuilder.begin().ele('root', { 'rootAttribute': 'value' });
 ```
 
-`begin` can also be used with a calback function. In callback mode, the XML document will be generated in chunks and each chunk will be passed to the supplied function. In this mode, `begin` uses a different code path and the builder should use much less memory since the entire XML tree is not kept. There are a few drawbacks though. For example, traversing the document tree or adding attributes to a node after it is written is not possible. It is also not possible to remove nodes or attributes.
+`begin` can also be used with a callback function. In callback mode, the XML document will be generated in chunks and each chunk will be passed to the supplied function. In this mode, `begin` uses a different code path and the builder should use much less memory since the entire XML tree is not kept. There are a few drawbacks though. For example, traversing the document tree or adding attributes to a node after it is written is not possible. It is also not possible to remove nodes or attributes.
 
 ``` js
 xmlbuilder.begin(function(chunk) { process.stdout.write(chunk); })
