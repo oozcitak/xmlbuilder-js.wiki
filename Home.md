@@ -221,7 +221,7 @@ var xmlString = root.end({
 If `allowEmpty` is set, empty nodes will not be self-closed, for example:
 
 ```js
-require('xmlbuilder').create('root').end({ allowEmpty: true});
+root.end({ allowEmpty: true});
 // with allowEmpty: true
 <?xml version="1.0"?><root></root>
 // with allowEmpty: false
@@ -245,7 +245,7 @@ root.ele('child')
 The `end` function uses the built-in XML writer for converting the XML document to string. Converter functions can be customized while calling `end`:
 
 ```js
-require('xmlbuilder').create('root').end({
+root.end({
   writer: { 
     document: function(doc) { },
     attribute: function(doc) { },
@@ -267,12 +267,12 @@ require('xmlbuilder').create('root').end({
 
 There is also a built-in stream writer that can used as follows:
 ```js
-var builder = require('xmlbuilder');
-var writer = builder.streamWriter(process.stdout); // pass a writable stream
-var doc = builder.create('root'); // build the XML document
+var xmlbuilder = require('xmlbuilder');
+var writer = xmlbuilder.streamWriter(process.stdout); // pass a writable stream
+var root = xmlbuilder.create('root'); // build the XML document
 // ...
 // ...
-doc.end(writer); // call end to pass the XML document to the stream writer
+root.end(writer); // call end to pass the XML document to the stream writer
 ```
 
 If you need to write your own XML writer, you can do so by creating an object that contains a function property named `document` which will receive the XML document when the `end` function is called.
@@ -290,5 +290,5 @@ function MyWriter() {
 
 // Use the custom writer
 var writer = new MyWriter();
-var doc = builder.create('root').end(writer);
+var doc = xmlbuilder.create('root').end(writer);
 ```
