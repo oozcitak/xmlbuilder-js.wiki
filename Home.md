@@ -3,7 +3,8 @@
 An XML document is created by calling the `create` function of the module. All arguments and their default values are shown below.
 
 ```js
-var root = require('xmlbuilder').create('root',
+var xmlbuilder = require('xmlbuilder');
+var root = xmlbuilder.create('root',
                      {version: '1.0', encoding: 'UTF-8', standalone: true},
                      {pubID: null, sysID: null},
                      {allowSurrogateChars: false, skipNullAttributes: false, 
@@ -37,7 +38,7 @@ var root = xmlbuilder.begin().ele('root', { 'rootAttribute': 'value' });
 `begin` can also be used with a calback function. In callback mode, the XML document will be generated in chunks and each chunk will be passed to the supplied function. In this mode, `begin` uses a different code path and the builder should use much less memory since the entire XML tree is not kept. There are a few drawbacks though. For example, traversing the document tree or adding attributes to a node after it is written is not possible. It is also not possible to remove nodes or attributes.
 
 ``` js
-builder.begin(function(chunk) { process.stdout.write(chunk); })
+xmlbuilder.begin(function(chunk) { process.stdout.write(chunk); })
   .dec()
   .ele('root')
     .ele('xmlbuilder').up()
