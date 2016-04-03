@@ -1,5 +1,13 @@
 ### Initialization
 
+There are a few ways to start building the XML document, each with their own strengths and weaknesses. The most common API is the `create` function which provides some common defaults (XML declaration and the root node) and uses the full range of operations that is exposed by `xmlbuilder`. However, it keeps the entire XML tree in memory. 
+
+The second function is `begin` which is almost identical to `create` except it creates an empty document without any defaults.
+
+However, the real advantage of `begin` arises when it is used with a callback function. In that case, XML nodes are written as they are created without keeping the XML tree in memory. However, it is not possible the traverse the doucment tree or modify already written nodes in this mode.
+
+#### create()
+
 An XML document is created by calling the `create` function of the module. All arguments and their default values are shown below.
 
 ```js
@@ -30,11 +38,15 @@ var root = xmlbuilder.create('root', {
 
 The `create` function will return the new root node. 
 
+#### begin()
+
 A second export function `begin` is also available to start the XML document. With `begin`, an empty document is created without the root element or the XML prolog. It accepts the same options as `create` although options related the XML prolog are ignored.
 
 ``` js
 var root = xmlbuilder.begin().ele('root', { 'rootAttribute': 'value' });
 ```
+
+#### begin() with callback
 
 `begin` can also be used with a callback function. In callback mode, the XML document will be generated in chunks and each chunk will be passed to the supplied function. In this mode, `begin` uses a different code path and the builder should use much less memory since the entire XML tree is not kept. There are a few drawbacks though. For example, traversing the document tree or adding attributes to a node after it is written is not possible. It is also not possible to remove nodes or attributes.
 
