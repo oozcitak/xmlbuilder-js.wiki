@@ -4,7 +4,7 @@ There are a few ways to start building the XML document, each with their own str
 
 The second function is `begin` which is almost identical to `create` except it creates an empty document without any defaults.
 
-However, the real advantage of `begin` arises when it is used with a callback function. In that case, XML nodes are written as they are created without keeping the XML tree in memory. However, it is not possible the traverse the doucment tree or modify already written nodes in this mode.
+The real advantage of `begin` arises when it is used with a callback function. In that case, XML nodes are written as they are created without keeping the XML tree in memory. However, it is not possible the traverse the document tree or modify already written nodes in this mode.
 
 #### create()
 
