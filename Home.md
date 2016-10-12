@@ -191,6 +191,32 @@ There are also the `instructionBefore` and `instructionAfter` functions for proc
 
 `ins`, `instructionBefore` and `instructionAfter` will return their parent node.
 
+### Importing documents
+
+Sometimes it is useful to generate XML fragments and later import them into a main document. The `importDocument` function takes the root node of an XML document and inserts it after the current node.
+
+```js
+var peopleNode = xmlbuilder.create('roster').ele('people');
+
+for (var i = 1; i <= 3; i++) {
+  // Create an XML fragment
+  person = xmlbuilder.create('person').att('id', i);
+  // Import the root node of the fragment after
+  // the people node of the main XML document
+  peopleNode.importDocument(person);
+}
+```
+```xml
+<?xml version="1.0"?>
+<roster>
+  <people>
+    <person id="1"/>
+    <person id="2"/>
+    <person id="3"/>
+  </people>
+</roster>
+```
+
 ### Traversing the Document Tree
 
 Each call to `ele` will return the newly created child node. The `up` function provides a means to return back to the parent node after creating the child node (can also be abbreviated to `u`).
