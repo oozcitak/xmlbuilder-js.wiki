@@ -1,6 +1,6 @@
 ### The Single-Entry Atom Feed Document
 
-The single-entry Atom Feed Document as given in the [The Atom Syndication Format](https://tools.ietf.org/html/rfc4287):
+The single-entry Atom Feed Document as given in [The Atom Syndication Format](https://tools.ietf.org/html/rfc4287):
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
