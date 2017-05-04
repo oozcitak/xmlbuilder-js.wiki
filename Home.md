@@ -16,7 +16,7 @@ var xmlbuilder = require('xmlbuilder');
 var root = xmlbuilder.create('root',
                      {version: '1.0', encoding: 'UTF-8', standalone: true},
                      {pubID: null, sysID: null},
-                     {allowSurrogateChars: false, skipNullAttributes: false, 
+                     {skipNullAttributes: false, 
                       headless: false, ignoreDecorators: false,
                       separateArrayItems: false, noDoubleEncoding: false,
                       stringify: {}});
@@ -24,7 +24,7 @@ var root = xmlbuilder.create('root',
 
 The `create` function requires the name of the root node. It is not possible to add attributes to the root node here, but `create` can be chained with `att` to set root node properties. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. It is also possible to define the internal subset of the DTD. See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/XML-Prolog) for details.
 
-The `allowSurrogateChars` option allows for using characters from the Unicode surrogate blocks. `stringify` provides a set of functions which tell `XMLBuilder` how to convert values into strings. For example, the following will prepend `myns:` to all node names:
+`stringify` provides a set of functions which tell `XMLBuilder` how to convert values into strings. For example, the following will prepend `myns:` to all node names:
 
 ``` js
 var root = xmlbuilder.create('root', {
