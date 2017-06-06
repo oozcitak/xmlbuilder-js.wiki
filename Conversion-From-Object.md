@@ -65,7 +65,7 @@ root.ele({
   <three val="3"/>
 </number>
 ```
-Arrays are expanded in a different way if the builder was created with the `separateArrayItems` flag. In this the case, the above example results in:
+Arrays are expanded in a different way if the builder was created with the `separateArrayItems` flag:
 ``` xml
 <number>
   <one/>
