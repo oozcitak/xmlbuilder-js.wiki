@@ -253,16 +253,26 @@ var xmlString = root.end({
   pretty: true,
   indent: '  ',
   newline: '\n',
-  allowEmpty: false
+  allowEmpty: false,
+  spacebeforeslash: false
 });
 ```
 If `allowEmpty` is set, empty nodes will not be self-closed, for example:
 
 ```js
-root.end({ allowEmpty: true});
+root.end({ allowEmpty: true });
 // with allowEmpty: true
 <?xml version="1.0"?><root></root>
 // with allowEmpty: false
+<?xml version="1.0"?><root/>
+```
+If `spacebeforeslash` is set, the given space character(s) will be inserted before closing tags, for example:
+
+```js
+root.end({ spacebeforeslash: ' ' });
+// with spacebeforeslash set to a space char
+<?xml version="1.0" ?><root />
+// without spacebeforeslash
 <?xml version="1.0"?><root/>
 ```
 
