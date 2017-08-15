@@ -254,7 +254,7 @@ var xmlString = root.end({
   indent: '  ',
   newline: '\n',
   allowEmpty: false,
-  spacebeforeslash: false
+  spacebeforeslash: ''
 });
 ```
 If `allowEmpty` is set, empty nodes will not be self-closed, for example:
@@ -284,7 +284,8 @@ root.ele('child')
     pretty: true,
     indent: '  ',
     offset: 1,
-    newline: '\n'
+    newline: '\n',
+    spacebeforeslash: ''
   }); // convert only the child node to string
 ```
 
