@@ -132,7 +132,7 @@ ele.att('attribute', 'value');
 Attributes can be deleted with the `removeAttribute` function.
 
 ```js
-ele.removeAttribue('attribute');
+ele.removeAttribute('attribute');
 ```
 
 `att` and `removeAttribute` will return the parent node.
