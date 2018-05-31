@@ -16,7 +16,7 @@ var xmlbuilder = require('xmlbuilder');
 var root = xmlbuilder.create('root',
                      {version: '1.0', encoding: 'UTF-8', standalone: true},
                      {pubID: null, sysID: null},
-                     {skipNullAttributes: false, 
+                     {skipNullNodes: false, skipNullAttributes: false, 
                       headless: false, ignoreDecorators: false,
                       separateArrayItems: false, noDoubleEncoding: false,
                       stringify: {}});
