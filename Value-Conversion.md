@@ -83,10 +83,12 @@ When prepended to a JS object key, converts the key-value pair to a processing i
 #### convertTextKey: '#text'
 When prepended to a JS object key, converts its value to a text node. Since JS objects cannot contain duplicate keys, multiple text nodes can be created by adding some unique text after each object key. For example:
 ```js
-node: {
-  '#text_1': 'some text',
-  '#text_2': 'additional text',
-  '#text_3': 'some more text',
+obj = {
+  node: {
+    '#text_1': 'some text',
+    '#text_2': 'additional text',
+    '#text_3': 'some more text',
+  }
 }
 ```
 This also applies to CDATA, comment and raw keys below.
