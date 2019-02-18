@@ -295,26 +295,16 @@ The `end` function uses the built-in XML writer for converting the XML document 
 
 ```js
 root.end({
-  writer: { 
-    document: function(doc) { },
-    attribute: function(doc) { },
-    cdata: function(node, level) { },
-    comment: function(node, level) { },
-    declaration: function(node, level) { },
-    docType: function(node, level) { },
-    element: function(node, level) { },
-    processingInstruction: function(node, level) { },
-    raw: function(node, level) { },
-    text: function(node, level) { },
-    dtdAttList: function(node, level) { },
-    dtdElement: function(node, level) { },
-    dtdEntity: function(node, level) { },
-    dtdNotation: function(node, level) { }
-  } 
+  writer: {
+    text: function(node, options, level) { /* customize the text function */ }
+  }
 });
 ```
 
+See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Customizing-Writers) for more information on customizing the writer.
+
 There is also a built-in stream writer that can used as follows:
+
 ```js
 var xmlbuilder = require('xmlbuilder');
 var writer = xmlbuilder.streamWriter(process.stdout); // pass a writable stream
