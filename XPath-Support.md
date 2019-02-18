@@ -1,4 +1,4 @@
-XML builder supports parts of the DOM specification to allow running XPath queries against it. The DOM implementation does not currently support XML namespaces.
+XML builder implements parts of the DOM specification to allow running XPath queries against it. The DOM implementation does not currently support XML namespaces.
 
 For example, by using the [`xpath`](https://github.com/goto100/xpath) module:
 
