@@ -11,7 +11,7 @@ var doc = builder.create('book')
     .txt('The Book')
   .doc();
 
-var titleNodes = xpath.select('//title', doc); // pass the XML document to XPath
+var nodes = xpath.select('//title', doc); // pass the XML document to XPath
 
 console.log(nodes[0].localName); // 'title'
 console.log(nodes[0].firstChild.data); // 'The Book'
