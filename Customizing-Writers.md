@@ -20,7 +20,7 @@ var newEndline = function(node, options, level) {
   // or the opening tag of a p node
   if ((node.parent && node.parent.name === "p" && options.state === builder.writerState.CloseTag) ||
       (node.name === "p" && options.state === builder.writerState.OpenTag))
-  return ''
+    return ''
   } else {
     // revert to original function
     return this._endline(node, options, level)
