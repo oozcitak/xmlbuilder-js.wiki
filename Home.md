@@ -35,6 +35,7 @@ var root = xmlbuilder.create('root', {
   }
 });
 ```
+See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Value-Conversion) for conversion details.
 
 The `create` function will return the new root node. 
 
