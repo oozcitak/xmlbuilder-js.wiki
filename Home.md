@@ -29,7 +29,7 @@ The `create` function requires the name of the root node. It is not possible to 
 ``` js
 var root = xmlbuilder.create('root', {
   stringify: {
-    eleName: function(val) {
+    name: function(val) {
       return 'myns:' + val;
     }
   }
