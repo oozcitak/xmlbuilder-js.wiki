@@ -57,7 +57,7 @@ Following writer functions can be overriden. The arguments to each function are 
 
 These constants are also exported as a JS object by the module as `require('xmlbuilder').writerState`.
 
-Inside an overriden writer function, `this` or `writer` refers to the writer object. The original function can be accessed by prepending an underscore to its name, e.g. `_endline` or `_cdata`.
+Inside an overriden writer function, `this` or `options.writer` refers to the writer object. The original function can be accessed by prepending an underscore to its name, e.g. `_endline` or `_cdata`.
 
 #### indent: function(node, options, level)
 Writes the indentation string for the given level.
