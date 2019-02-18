@@ -81,7 +81,7 @@ Writes the XML declaration (`<?xml version="1.0"?>`).
 Writes the DocType node and its children. Be careful when overriding this function as this function is also responsible for writing the internal subset of the DTD.
 
 #### element: function(node, options, level)
-Writes an element node.
+Writes an element node. Be careful when overriding this function as this function is also responsible for writing the element attributes and child nodes.
 
 #### processingInstruction: function(node, options, level)
 Writes an processing instruction node.
