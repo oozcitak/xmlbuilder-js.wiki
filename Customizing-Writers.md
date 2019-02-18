@@ -19,7 +19,7 @@ var newEndline = function(node, options, level) {
   // do not insert newline after the closing tag of a p node's child
   // or the opening tag of a p node
   if ((node.parent && node.parent.name === "p" && options.state === builder.writerState.CloseTag) ||
-      (node.name === "p" && options.state === builder.writerState.OpenTag))
+      (node.name === "p" && options.state === builder.writerState.OpenTag)) {
     return ''
   } else {
     // revert to original function
