@@ -16,11 +16,13 @@ var xmlbuilder = require('xmlbuilder');
 var root = xmlbuilder.create('root',
                      {version: '1.0', encoding: 'UTF-8', standalone: true},
                      {pubID: null, sysID: null},
-                     {skipNullNodes: false, skipNullAttributes: false, 
+                     {keepNullNodes: false, keepNullAttributes: false, 
                       headless: false, ignoreDecorators: false,
                       separateArrayItems: false, noDoubleEncoding: false,
                       stringify: {}});
 ```
+
+See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Builder-Options) for information on builder options.
 
 The `create` function requires the name of the root node. It is not possible to add attributes to the root node here, but `create` can be chained with `att` to set root node properties. There are also a number of optional arguments for creating the prolog and document type declaration. XML version number will default to `1.0` if omitted. Prolog and document type declaration can be suppressed with the `headless` option. It is also possible to define the internal subset of the DTD. See [this wiki page](https://github.com/oozcitak/xmlbuilder-js/wiki/XML-Prolog) for details.
 
