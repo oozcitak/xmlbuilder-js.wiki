@@ -27,8 +27,8 @@ var dtd = root.dtd('pubID', 'sysID');
 
 #### Settings related to value conversions
 
-* `keepNullNodes` whether nodes with `null` values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores nodes with `null` values.
-* `keepNullAttributes` whether attributes with null values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores attributes with `null` values.
+* `keepNullNodes` whether nodes with `null` values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores nodes with `null` values. When set to `true`, `null` will be treated as an empty string.
+* `keepNullAttributes` whether attributes with null values will be kept or ignored: `true` or `false`. Defaults to `false`, which silently ignores attributes with `null` values. When set to `true`, `null` will be treated as an empty string.
 * `ignoreDecorators` whether decorator strings will be ignored when converting JS objects: `true` or `false`. Defaults to `false`.
 * `separateArrayItems` whether array items are created as separate nodes when passed as an object value: `true` or `false`. Defaults to `false`. See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Conversion-From-Object#arrays) for an example.
 * `noDoubleEncoding` whether existing html entities are encoded: `true` or `false`. Defaults to `false`. For example, when converting the following JS object:
