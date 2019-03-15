@@ -53,9 +53,5 @@ const xmlStr = xml(obj, { noDoubleEncoding: true }).end({ pretty: true });
 // </root>
 
 ```
-* `stringify` a set of functions to use for converting values to strings.
-* `writer` the default XML writer to use for converting nodes to string. If the default writer is not set, the built-in `XMLStringWriter` will be used instead.
-
-**Note:** See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Value-Conversion) for value conversion details and decorator strings.
-
-**Note:** See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Customizing-Writers) for information on writers.
+* `stringify` a set of functions to use for converting values to strings. See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Value-Conversion) for value conversion details and decorator strings.
+* `writer` the default XML writer to use for converting nodes to string. If the default writer is not set, the built-in `XMLStringWriter` will be used instead. See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Customizing-Writers) for information on writers.
