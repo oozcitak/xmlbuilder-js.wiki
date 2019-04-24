@@ -49,6 +49,8 @@ A second export function `begin` is also available to start the XML document. Wi
 var root = xmlbuilder.begin().ele('root', { 'rootAttribute': 'value' });
 ```
 
+The `begin` function will return the new _document_ node. 
+
 #### begin() with callback
 
 `begin` can also be used with a callback function. In callback mode, the XML document will be generated in chunks and each chunk will be passed to the supplied function. In this mode, `begin` uses a different code path and the builder should use much less memory since the entire XML tree is not kept. There are a few drawbacks though. For example, traversing the document tree or adding attributes to a node after it is written is not possible. It is also not possible to remove nodes or attributes.
@@ -61,7 +63,7 @@ xmlbuilder.begin(function(chunk) { process.stdout.write(chunk); })
   .end();
 ```
 
-The `begin` function will return the new _document_ node. 
+**IMPORTANT:** This version of `begin` returns a _callback document object_ where `create` (and the non-callback `begin`) would return XML node objects. Although the methods of this object uses the same method signatures, the objects returned are not XML nodes but the same _callback document object_ instance whose state is altered with each call. Use this version of `begin` only if you are interested in the final XML document string. If you need to process intermediate nodes, use the `create` functions or the non-callback version of `begin` above.
 
 ### Creating Child Nodes
 
