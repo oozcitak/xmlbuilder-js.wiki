@@ -258,6 +258,7 @@ var xmlString = root.end({
   pretty: true,
   indent: '  ',
   newline: '\n',
+  width: 0,
   allowEmpty: false,
   spacebeforeslash: ''
 });
@@ -280,6 +281,7 @@ root.end({ spacebeforeslash: ' ' });
 // without spacebeforeslash
 <?xml version="1.0"?><root/>
 ```
+If `width` is set to a number greater than zero, element attributes are divided into multiple lines so that lines are not longer than `width` characters.
 
 Instead of the entire XML file, fragments can be created by calling the `toString` function of a child node.
 
