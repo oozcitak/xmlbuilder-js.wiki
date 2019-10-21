@@ -196,6 +196,48 @@ There are also the `instructionBefore` and `instructionAfter` functions for proc
 
 `ins`, `instructionBefore` and `instructionAfter` will return their parent node.
 
+#### instruction
+
+`instruction` will append an instruction as a child node under its parent element node.
+
+```js
+var foo = xmlbuilder.create('foo').instruction('bar', 'version="13.0"');
+var xml = foo.end({ 'pretty': true });
+```
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<foo>
+  <?bar version="13.0"?>
+</foo>
+```
+
+#### instructionBefore
+
+`instructionBefore` will add an instruction before its parent element node.
+
+```js
+var foo = xmlbuilder.create('foo').instructionBefore('bar', 'version="13.0"');
+var xml = foo.end({ 'pretty': true });
+```
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<?bar version="13.0"?>
+<foo/>
+```
+
+#### instructionAfter
+
+`instructionAfter` will add an instruction after its parent element node.
+
+```js
+var foo = xmlbuilder.create('foo').instructionAfter('bar', 'version="13.0"');
+var xml = foo.end({ 'pretty': true });
+```
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<foo/>
+<?bar version="13.0"?>
+```
 ### Importing documents
 
 Sometimes it is useful to generate XML fragments and later import them into a main document. The `importDocument` function takes the root node of an XML document and inserts it after the current node.
