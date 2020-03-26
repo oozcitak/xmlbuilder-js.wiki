@@ -39,14 +39,14 @@ const root = {
 }
 
 // with noDoubleEncoding: false (default)
-const xmlStr = xml(obj).end({ pretty: true });
+const xmlStr = builder.create(obj).end({ pretty: true });
 // <?xml version="1.0"?>
 // <root att="attribute value with &amp;num; and &amp;#35;">
 //   HTML entities for umlaut are &amp;uuml; and &amp;#252;.'
 // </root>
 
 // with noDoubleEncoding: true
-const xmlStr = xml(obj, { noDoubleEncoding: true }).end({ pretty: true });
+const xmlStr = builder.create(obj, { noDoubleEncoding: true }).end({ pretty: true });
 // <?xml version="1.0"?>
 // <root att="attribute value with &num; and &#35;">
 //   HTML entities for umlaut are &uuml; and &#252;.'
