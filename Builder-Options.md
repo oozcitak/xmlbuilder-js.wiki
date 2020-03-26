@@ -53,7 +53,7 @@ const xmlStr = builder.create(obj, { noDoubleEncoding: true }).end({ pretty: tru
 // </root>
 ```
 * `noValidation` whether XML character validation will be disabled: `true` or `false`. Defaults to `false`.
-* `invalidCharReplacement` sets a character to replace invalid characters in input strings. Defaults to `undefined`. Note that setting this option also disables character validation.
+* `invalidCharReplacement` sets a character to replace invalid characters in input strings. Defaults to `undefined`. Note that setting this option also disables character validation. See [XML 1.0, §2.2 Characters](http://www.w3.org/TR/xml/#charsets) and [XML 1.1, §2.2 Characters](http://www.w3.org/TR/xml11/#charsets) for valid and invalid character definitions.
 ```js
 const obj = {
   'node\x00': 'text\x08content'
