@@ -353,7 +353,7 @@ root.end({
 
 See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Customizing-Writers) for more information on customizing the writer.
 
-There is also a built-in stream writer that can used as follows:
+There is also a built-in stream writer that can be used as follows:
 
 ```js
 var xmlbuilder = require('xmlbuilder');
