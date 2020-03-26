@@ -54,5 +54,26 @@ const xmlStr = builder.create(obj, { noDoubleEncoding: true }).end({ pretty: tru
 ```
 * `noValidation` whether XML character validation will be disabled: `true` or `false`. Defaults to `false`.
 * `invalidCharReplacement` sets a character to replace invalid characters in input strings. Defaults to `undefined`. Note that setting this option also disables character validation.
+```js
+const obj = {
+  'node\x00': 'text\x08content'
+}
+
+const xmlStr = builder.create(obj, { invalidCharReplacement: '' }).end({ pretty: true });
+// <?xml version="1.0"?>
+// <node>textcontent</node>
+```
+or using a replacement function:
+```js
+const obj = {
+  'node\x00': 'text\x08content'
+}
+const options = { 
+  invalidCharReplacement: (c) => c === '\x00' ? '' : '_'
+};
+const xmlStr = builder.create(obj, options).end({ pretty: true });
+// <?xml version="1.0"?>
+// <node>text_content</node>
+```
 * `stringify` a set of functions to use for converting values to strings. See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Value-Conversion) for value conversion details and decorator strings.
 * `writer` the default XML writer to use for converting nodes to string. If the default writer is not set, the built-in `XMLStringWriter` will be used instead. See [this page](https://github.com/oozcitak/xmlbuilder-js/wiki/Customizing-Writers) for information on writers.
