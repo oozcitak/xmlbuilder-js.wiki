@@ -19,6 +19,7 @@ var root = xmlbuilder.create('root',
                      {keepNullNodes: false, keepNullAttributes: false, 
                       headless: false, ignoreDecorators: false,
                       separateArrayItems: false, noDoubleEncoding: false,
+                      noValidation: false, invalidCharReplacement: undefined,
                       stringify: {}});
 ```
 
